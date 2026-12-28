@@ -1,0 +1,52 @@
+name: Release
+
+# A version tag holds the setup file. It is installed on a clean machine first, and published only when that works.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  SETUP: VerdictIR-Community-Setup-Linux.run
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the checksum
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq python3-venv
+          sudo loginctl enable-linger "$USER"
+          echo "XDG_RUNTIME_DIR=/run/user/$(id -u)" >> "$GITHUB_ENV"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          for try in $(seq 20); do [ -S "$XDG_RUNTIME_DIR/bus" ] && break; sleep 1; done
+          sh "$SETUP" --accept-license > setup.log || { cat setup.log; exit 1; }
+          sed -n '/^\[\*\]/,$p' setup.log | sed 's/\(One-time password: *\).*/\1(hidden)/'
+      - name: Check that it runs
+        run: |
+          systemctl --user is-active verdictir
+          curl -fsS http://127.0.0.1:8440/api/health
+          curl -fsS http://127.0.0.1:8440/ | grep -q VerdictIR
+      - name: Remove
+        run: |
+          sh ~/.local/share/verdictir/uninstall.sh --delete-data
+          test ! -e ~/.local/share/verdictir
+          ! curl -fsS --max-time 3 http://127.0.0.1:8440/api/health
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "VerdictIR Community ${GITHUB_REF_NAME#v} for Linux" --notes-file .github/release-notes.md "$SETUP" SHA256SUMS.txt

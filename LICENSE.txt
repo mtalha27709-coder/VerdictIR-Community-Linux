@@ -1,0 +1,42 @@
+VerdictIR Software License
+Copyright (c) 2026 Muhammad Talha. All rights reserved.
+
+VerdictIR is licensed, not sold. By installing or using it, you accept this
+license. If you do not accept it, do not install or use VerdictIR.
+
+1. What you may do
+   You may install VerdictIR and use it, for yourself or inside your own
+   organization, to check alerts of computers that you own or are allowed to
+   monitor. You may make backup copies for your own use.
+
+2. What you may not do without written permission from the copyright holder
+   a) copy, publish, share, sell, rent or sublicense VerdictIR or any
+      part of it;
+   b) change it, or make another product from it or from its source code;
+   c) present it, or a part of it, as your own work;
+   d) remove or change its copyright notices, its name or this license;
+   e) use the name VerdictIR or its logo for another product or service;
+   f) decompile or reverse engineer it, except where the law allows this.
+
+3. Your data
+   The accounts, alerts and evidence that VerdictIR stores belong to you.
+
+4. Parts from other projects
+   Some parts come from other projects and stay under their own licenses. They
+   are listed in THIRD_PARTY_NOTICES.md. This license does not limit any right
+   that those licenses give you, and claims no ownership of those parts.
+
+5. No warranty
+   VerdictIR is provided "as is", without warranty of any kind. A verdict is a
+   help for a person who decides. It is not a guarantee that a computer is safe.
+
+6. Liability
+   As far as the law allows, the copyright holder is not liable for any damage
+   that comes from using VerdictIR or from not being able to use it.
+
+7. End of this license
+   This license ends when you break it. You must then stop using VerdictIR and
+   delete your copies.
+
+To ask for permission, contact the copyright holder through
+https://github.com/mtalha27709-coder
